@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ title|default:"Petition" }}{% endblock %}
+{% block content %}
+    <h1>{{ petition.title }}</h1>
+    <p><strong>Status:</strong> {{ petition.status|capfirst }}</p>
+    <p><strong>Created:</strong> {{ petition.created_at }}</p>
+    <p><strong>Signatures:</strong> {{ petition.signatures_count }}</p>
+    <hr>
+    <p>{{ petition.text }}</p>
+
+    {% if user.is_authenticated %}
+        {% if petition.status != "open" %}
+            <p><strong>This petition is closed. Signing is disabled.</strong></p>
+        {% else %}
+            {% if already_signed %}
+                <p><strong>You have already signed this petition.</strong></p>
+            {% else %}
+                <hr>
+                <h2>Sign this petition</h2>
+                <p>Signed as: <strong>{{ user.username }}</strong> ({{ user.email|default:"no-email" }})</p>
+                <form method="post" action="{% url 'signature_create' pid=petition.id %}" novalidate>
+                    {% csrf_token %}
+                    {{ sig_form.as_p }}
+                    <button type="submit">Sign this petition</button>
+                </form>
+            {% endif %}
+        {% endif %}
+
+        {% if user.is_staff %}
+            <p style="margin-top:16px;">
+                <a href="{% url 'petition_update' pid=petition.id %}">Edit</a> |
+                <a href="{% url 'petition_delete' pid=petition.id %}">Delete</a>
+            </p>
+        {% endif %}
+    {% else %}
+        <p><em>Please <a href="{% url 'login' %}?next={% url 'petition_detail' pid=petition.id %}">log in</a> to sign
+            this petition.</em></p>
+    {% endif %}
+
+    <p style="margin-top:16px;"><a href="{% url 'home' %}">← Back to list</a></p>
+{% endblock %}

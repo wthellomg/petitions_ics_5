@@ -1,0 +1,128 @@
+/* Layout */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f7f7f7;
+    color: #222;
+}
+
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Banner */
+.banner {
+    background: #1e6fd9;
+    color: #fff;
+    padding: 12px;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Navigation */
+.nav {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #1e6fd9;
+    font-weight: 500;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+/* Search */
+.search {
+    margin: 10px 0 16px;
+}
+
+.search input[type=text] {
+    width: 65%;
+}
+
+/* Petition list */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #fff;
+    margin: 10px 0;
+    padding: 14px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+li:hover {
+    background: #f0f7ff;
+    border-color: #1e6fd9;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.item-actions a {
+    margin-left: 10px;
+}
+
+/* Buttons / Inputs */
+button, input[type=text], textarea, select {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    background: #1e6fd9;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0a57b3;
+}
+
+/* Headings */
+h1 {
+    margin-top: 0;
+}
+
+.meta {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid #1e6fd9;
+    border-radius: 4px;
+    background: #e9f2ff;
+}
+
+.linklike {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #1e6fd9;
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+}
+
+.linklike:hover {
+    text-decoration: none;
+}

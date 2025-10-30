@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+    <h1>Delete petition</h1>
+    <p>Are you sure you want to delete “{{ petition.title }}”?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Yes, delete</button>
+        <a href="{% url 'petition_detail' pid=petition.id %}">Cancel</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ title|default:"Petitions" }}{% endblock %}
+{% block content %}
+    <h1>Petitions</h1>
+
+    <form method="get" action="{% url 'search' %}">
+        <input type="text" name="q" value="{{ q|default:'' }}" placeholder="Search petitions...">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if user.is_authenticated %}
+        <p><a href="{% url 'petition_create' %}">+ Create a new petition</a></p>
+    {% endif %}
+
+    <ul>
+        {% for p in petitions %}
+            <li>
+                <a href="{% url 'petition_detail' pid=p.id %}">{{ p.title|capfirst }}</a>
+                — <em>Status: {{ p.status|capfirst }}</em>
+                — {{ p.created_at }}
+                ({{ p.signatures_count }} signatures)
+            </li>
+        {% empty %}
+            <li>No petitions found.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

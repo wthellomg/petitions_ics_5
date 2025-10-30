@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+    <h1>Sign: {{ petition.title }}</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Sign</button>
+        <a href="{% url 'petition_detail' pid=petition.id %}">Back</a>
+    </form>
+{% endblock %}
